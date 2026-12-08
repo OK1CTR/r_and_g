@@ -43,7 +43,7 @@ REFRESH_AFTER = True  # send RefreshScreen after the unknown command
 PERIOD = 3.0          # s per code (automatic mode)
 STEP_MODE = False     # True = wait for Enter after each code (and take a note)
 VERBOSE = False       # True = also print full TX/RX frames from EltzCom
-LOG_FILE = Path(__file__).parent / ".ai" / "scan_7F_log.txt"
+LOG_FILE = Path(__file__).resolve().parent.parent / ".ai" / "scan_7F_log.txt"  # project .ai
 # -----------------------------------------------------------------------------
 
 KNOWN = {0x08: "RefreshScreen", 0x0A: "AddAlphaFrame"}
