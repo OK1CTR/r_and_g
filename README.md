@@ -1,4 +1,4 @@
-# r_and_g
+# R&G LED panels
 
 Support for (vintage) LED information panel(s) by R&G company widely used in public transport vehicles. Just my hobby project.
 
