@@ -30,6 +30,10 @@ const char hostname[] = "RaGweb";
 String ipAddress = "";
 
 /* Private class instances ---------------------------------------------------*/
+
+/*! Web server communication driver */
+ComWeb web;
+
 /* Functions -----------------------------------------------------------------*/
 
 /*! Arduino Setup function */
@@ -61,7 +65,7 @@ void setup()
     ipAddress = ip.toString();
 
     // set up the web server
-    web::init();
+    web.init();
 }
 
 
@@ -69,7 +73,7 @@ void setup()
 void loop()
 {
   // continuously listen for incoming client requests
-  web::job();
+  web.job();
 }
 
 /* ---------------------------------------------------------------------------*/

@@ -16,34 +16,19 @@
 #include "main.h"
 #include "com_web.h"
 
-/* Private constants ---------------------------------------------------------*/
-
-/*! Web server listen port */
-#define WEB_SERVER_PORT                        80
-
-/* Private class instances ---------------------------------------------------*/
-
-namespace web
-{
-
-/*! Web server object */
-ESP8266WebServer server(WEB_SERVER_PORT);
-
-/* Private function prototypes -----------------------------------------------*/
-
-/*! Handler function for the root URL ("/") */
-void handleRoot();
-/*! Handler function for unknown URLs (404) */
-void handleNotFound();
-
 /* Functions -----------------------------------------------------------------*/
 
+/*! Constructor */
+ComWeb::ComWeb(uint16_t port) : server(port)
+{
+}
+
 /*! Initialize the web server module */
-void init(void)
+void ComWeb::init(void)
 {
     // define routes
-    server.on("/", handleRoot);
-    server.onNotFound(handleNotFound);
+    server.on("/", [this]() { handleRoot(); });
+    server.onNotFound([this]() { handleNotFound(); });
 
     // start server
     server.begin();
@@ -51,7 +36,7 @@ void init(void)
 }
 
 /*! Server module regular job */
-void job(void)
+void ComWeb::job(void)
 {
     server.handleClient();
 }
@@ -59,7 +44,7 @@ void job(void)
 /* Private functions ---------------------------------------------------------*/
 
 /* Handler function for the root URL ("/") */
-void handleRoot()
+void ComWeb::handleRoot(void)
 {
     String html = "<h1>ESP8266 Web Server</h1>";
     html += "<p>Connected via PlatformIO!</p>";
@@ -67,12 +52,10 @@ void handleRoot()
 }
 
 /* Handler function for unknown URLs (404) */
-void handleNotFound()
+void ComWeb::handleNotFound(void)
 {
     server.send(404, "text/plain", "404: Not Found");
 }
-
-}  /* namespace web */
 
 /* ---------------------------------------------------------------------------*/
 
