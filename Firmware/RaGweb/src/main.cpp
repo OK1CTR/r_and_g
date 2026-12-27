@@ -17,6 +17,7 @@
 #include "main.h"
 #include "hw_defs.h"
 #include "credentials.h"
+#include "eltz_com.h"
 #include "com_web.h"
 
 /* Private constants ---------------------------------------------------------*/
@@ -31,14 +32,20 @@ String ipAddress = "";
 
 /* Private class instances ---------------------------------------------------*/
 
+/*! ELTZ panel link */
+eltz panel;
+
 /*! Web server communication driver */
-ComWeb web;
+ComWeb web(panel);
 
 /* Functions -----------------------------------------------------------------*/
 
 /*! Arduino Setup function */
 void setup()
 {
+    // initialize the panel link first: RS-485 driver off as soon as possible
+    panel.init();
+
     // initialize serial communication for debugging
     Serial.begin(SERIAL_BAUD);
 
